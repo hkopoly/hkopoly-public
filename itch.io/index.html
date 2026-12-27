@@ -6,7 +6,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <title>HKOPOLY｜港版線上大富翁</title>
+    <meta name="theme-color" content="#143f33" />
+    <title>HKOPOLY｜香港版類大富翁遊戲</title>
     <style>
       *,
       *::before,
@@ -21,37 +22,26 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: #0c0a18;
-        color: #f0e4f0;
-        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      }
-
-      #shell {
-        position: fixed;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
+        background: #f2d9a6;
+        color: #2a1c14;
+        font-family: 'LXGW Marker Gothic', 'PingFang HK', 'Microsoft JhengHei', system-ui, sans-serif;
       }
 
       #game {
-        flex: 1 1 auto;
+        position: fixed;
+        inset: 0;
         width: 100%;
         height: 100%;
         border: 0;
         display: block;
-        background: #0c0a18;
       }
 
       #loading {
-        position: absolute;
+        position: fixed;
         inset: 0;
         display: grid;
         place-items: center;
-        gap: 0.75rem;
-        background:
-          radial-gradient(ellipse 90% 70% at 12% 18%, rgba(100, 72, 108, 0.12) 0%, transparent 68%),
-          radial-gradient(ellipse 75% 55% at 88% 22%, rgba(72, 64, 96, 0.1) 0%, transparent 62%),
-          #0c0a18;
+        background: #f2d9a6 url('street.svg') center bottom / cover no-repeat;
         transition: opacity 0.35s ease, visibility 0.35s ease;
         z-index: 1;
       }
@@ -62,96 +52,140 @@
         pointer-events: none;
       }
 
-      #loading p {
-        font-size: 0.95rem;
-        letter-spacing: 0.02em;
-        color: #d4b0c4;
+      .notice {
+        width: min(20rem, calc(100% - 2rem));
+        padding: 1.75rem 1.5rem 1.5rem;
+        background: #fbf1dc;
+        clip-path: polygon(0 2%, 34% 0, 71% 2%, 100% 0, 99% 48%, 100% 98%, 62% 100%, 27% 98%, 1% 100%, 0 51%);
+        text-align: center;
       }
 
-      .spinner {
-        width: 2rem;
-        height: 2rem;
-        border: 2px solid rgba(212, 176, 196, 0.2);
-        border-top-color: #d4b0c4;
-        border-radius: 50%;
-        animation: spin 0.8s linear infinite;
+      .notice svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        transform: rotate(-2deg);
       }
 
-      @keyframes spin {
+      .notice p {
+        margin-top: 1.1rem;
+        font-size: 1.15rem;
+      }
+
+      .bar {
+        height: 0.6rem;
+        margin-top: 0.75rem;
+        background: #e6d3aa;
+        overflow: hidden;
+      }
+
+      .bar span {
+        display: block;
+        width: 35%;
+        height: 100%;
+        background: #1d5a48;
+        animation: slide 1.4s steps(12) infinite alternate;
+      }
+
+      @keyframes slide {
         to {
-          transform: rotate(360deg);
+          transform: translateX(186%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bar span {
+          width: 100%;
+          animation: none;
         }
       }
 
       #fallback {
-        position: absolute;
-        inset: auto 1rem 1rem;
+        position: fixed;
         left: 50%;
-        transform: translateX(-50%);
+        bottom: calc(1rem + env(safe-area-inset-bottom));
         display: none;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.65rem 1rem;
-        border: 1px solid rgba(212, 176, 196, 0.25);
-        border-radius: 999px;
-        background: rgba(24, 20, 34, 0.92);
-        backdrop-filter: blur(8px);
-        font-size: 0.85rem;
+        width: max-content;
+        max-width: calc(100% - 2rem);
+        transform: translateX(-50%);
+        background: #fbf1dc;
+        border: 2px solid #143f33;
         z-index: 2;
       }
 
       #fallback.is-visible {
-        display: inline-flex;
+        display: flex;
       }
 
-      #fallback a {
-        color: #f0e4f0;
-        text-decoration: none;
-        font-weight: 600;
+      #fallback a,
+      #fallback button {
+        min-height: 2.75rem;
+        padding: 0.6rem 0.9rem;
+        font: inherit;
+        color: #a3151f;
       }
 
-      #fallback a:hover {
-        text-decoration: underline;
+      #fallback button {
+        border: 0;
+        border-left: 2px solid #143f33;
+        background: #e6d3aa;
+        color: #2a1c14;
+        cursor: pointer;
+      }
+
+      #fallback a:focus-visible,
+      #fallback button:focus-visible {
+        outline: 3px solid #1d5a48;
+        outline-offset: 2px;
       }
     </style>
   </head>
   <body>
-    <div id="shell">
-      <div id="loading" aria-live="polite" aria-busy="true">
-        <div class="spinner" aria-hidden="true"></div>
-        <p>載入中…</p>
-      </div>
+    <iframe
+      id="game"
+      src="https://hkopoly.com"
+      title="HKOPOLY｜香港版類大富翁遊戲"
+      allow="fullscreen; autoplay; clipboard-write; web-share"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
 
-      <iframe
-        id="game"
-        src="https://hkopoly.com"
-        title="HKOPOLY｜港版線上大富翁"
-        allow="fullscreen; autoplay"
-        referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
-
-      <div id="fallback" role="status">
-        <span>載入有問題？</span>
-        <a href="https://hkopoly.com" target="_blank" rel="noopener noreferrer">開啟 hkopoly.com</a>
+    <div id="loading" role="status">
+      <div class="notice">
+        <svg viewBox="0 0 1508 229" role="img" aria-label="HKOPOLY">
+          <path fill="#c9202a" fill-rule="evenodd" d="M965 0L1070 6L1094 20L1107 45L1110 80L1102 189L1083 219L1049 229L935 221L916 210L905 191L904 44L926 12ZM570 2L606 4L628 16L640 32L646 54L645 189L638 207L619 223L519 227L489 228L468 221L445 193L439 48L448 27L478 8ZM131 3L194 8L194 222L132 226L130 140L119 138L68 142L64 226L0 222L3 9L64 7L65 87L97 91L132 84ZM1281 3L1347 6L1392 99L1417 58L1438 4L1508 7L1466 91L1424 158L1424 223L1364 225L1364 166ZM381 4L431 6L411 34L372 116L432 225L365 225L316 137L297 140L298 177L296 224L233 221L235 7L300 8L298 86L318 88L366 6ZM767 4L825 7L864 24L876 57L875 120L861 151L844 161L746 160L741 162L742 175L742 224L683 225L683 9ZM1147 5L1207 7L1206 173L1318 176L1312 224L1146 226L1142 106ZM550 51L511 53L503 64L506 168L514 178L531 177L572 174L579 165L579 58L573 52ZM993 51L970 54L965 64L968 168L976 178L1014 177L1038 174L1042 166L1044 61L1031 52ZM744 56L743 111L811 111L817 80L812 62Z" />
+        </svg>
+        <p>執緊棋盤，等等</p>
+        <div class="bar" aria-hidden="true"><span></span></div>
       </div>
+    </div>
+
+    <div id="fallback">
+      <a href="https://hkopoly.com" target="_blank" rel="noopener noreferrer">玩唔到？去 hkopoly.com 開</a>
+      <button type="button">閂</button>
     </div>
 
     <script>
       (function () {
-        var frame = document.getElementById('game');
         var loading = document.getElementById('loading');
         var fallback = document.getElementById('fallback');
 
         function hideLoading() {
           loading.classList.add('is-hidden');
-          loading.setAttribute('aria-busy', 'false');
         }
 
-        frame.addEventListener('load', hideLoading);
+        function hideFallback() {
+          fallback.classList.remove('is-visible');
+        }
 
+        document.getElementById('game').addEventListener('load', hideLoading);
+        fallback.querySelector('button').addEventListener('click', hideFallback);
+
+        // A blocked page also fires "load", so always offer the link for a while.
         window.setTimeout(function () {
           hideLoading();
           fallback.classList.add('is-visible');
+          window.setTimeout(hideFallback, 15000);
         }, 12000);
       })();
     </script>
