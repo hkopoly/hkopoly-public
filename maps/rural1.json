@@ -1,9 +1,11 @@
 {
   "id": "rural1",
   "name": "新界各區",
+  "boardSize": "standard",
   "config": {
     "GO_SALARY": 100,
     "GO_LANDING_BONUS": 100,
+    "STARTING_MONEY": 1500,
     "JAIL_POSITION": 10,
     "JAIL_BAIL": 50,
     "OWNABLE_SPACE_TYPES": [
@@ -70,7 +72,7 @@
         160,
         250
       ],
-      "name": "東涌",
+      "name": "赤鱲角",
       "group": "island"
     },
     {
@@ -171,6 +173,7 @@
         2,
         5
       ],
+      "icon": "paper-tap",
       "name": "水務署",
       "group": "utility"
     },
@@ -284,8 +287,8 @@
         420,
         525
       ],
-      "name": "荃灣",
-      "group": "tsuenWan"
+      "name": "林村",
+      "group": "taiPo"
     },
     {
       "id": 22,
@@ -347,7 +350,7 @@
         460,
         575
       ],
-      "name": "屯門",
+      "name": "蝴蝶灣",
       "group": "tuenMun"
     },
     {
@@ -362,7 +365,7 @@
         460,
         575
       ],
-      "name": "黃金海岸",
+      "name": "兆康",
       "group": "tuenMun"
     },
     {
@@ -373,6 +376,7 @@
         2,
         5
       ],
+      "icon": "paper-wok",
       "name": "煤氣",
       "group": "utility"
     },
@@ -388,7 +392,7 @@
         480,
         600
       ],
-      "name": "兆康",
+      "name": "屯門",
       "group": "tuenMun"
     },
     {
@@ -456,6 +460,7 @@
         80,
         160
       ],
+      "icon": "paper-tram",
       "name": "輕鐵",
       "group": "railroad"
     },
@@ -505,8 +510,8 @@
     "island": {
       "id": "island",
       "name": "離島",
-      "color": "#14b4a4",
-      "icon": "/icons/hk_18d_island.webp",
+      "color": "#682038",
+      "icon": "/icons/district_island.webp",
       "spaceIds": [
         1,
         3
@@ -516,8 +521,8 @@
     "north": {
       "id": "north",
       "name": "北區",
-      "color": "#04a454",
-      "icon": "/icons/hk_18d_north.webp",
+      "color": "#08b8a0",
+      "icon": "/icons/district_north.webp",
       "spaceIds": [
         6,
         8,
@@ -528,19 +533,20 @@
     "taiPo": {
       "id": "taiPo",
       "name": "大埔",
-      "color": "#2a9d5c",
-      "icon": "/icons/hk_18d_tp.webp",
+      "color": "#00a850",
+      "icon": "/icons/district_tp.webp",
       "spaceIds": [
+        21,
         23,
         24
       ],
-      "houseCost": 30
+      "houseCost": 80
     },
     "shaTin": {
       "id": "shaTin",
       "name": "沙田",
-      "color": "#1c9c5c",
-      "icon": "/icons/hk_18d_st.webp",
+      "color": "#00a850",
+      "icon": "/icons/district_st.webp",
       "spaceIds": [
         11,
         13,
@@ -551,8 +557,8 @@
     "yuenLong": {
       "id": "yuenLong",
       "name": "元朗",
-      "color": "#9c4c1c",
-      "icon": "/icons/hk_18d_yl.webp",
+      "color": "#984818",
+      "icon": "/icons/district_yl.webp",
       "spaceIds": [
         16,
         18,
@@ -560,21 +566,11 @@
       ],
       "houseCost": 60
     },
-    "tsuenWan": {
-      "id": "tsuenWan",
-      "name": "荃灣",
-      "color": "#04ac9c",
-      "icon": "/icons/hk_18d_tw.webp",
-      "spaceIds": [
-        21
-      ],
-      "houseCost": 80
-    },
     "tuenMun": {
       "id": "tuenMun",
       "name": "屯門",
-      "color": "#049ca4",
-      "icon": "/icons/hk_18d_tm.webp",
+      "color": "#0098a8",
+      "icon": "/icons/district_tm.webp",
       "spaceIds": [
         26,
         27,
@@ -585,8 +581,8 @@
     "kwaiTsing": {
       "id": "kwaiTsing",
       "name": "葵青",
-      "color": "#0c7c04",
-      "icon": "/icons/hk_18d_kwt.webp",
+      "color": "#087800",
+      "icon": "/icons/district_kwt.webp",
       "spaceIds": [
         31,
         32,
@@ -597,8 +593,8 @@
     "saiKung": {
       "id": "saiKung",
       "name": "西貢",
-      "color": "#6c243c",
-      "icon": "/icons/hk_18d_sk.webp",
+      "color": "#00a898",
+      "icon": "/icons/district_sk.webp",
       "spaceIds": [
         37,
         39
@@ -609,7 +605,7 @@
       "id": "railroad",
       "name": "鐵路",
       "color": "#2F4F4F",
-      "icon": "tram-front",
+      "icon": "paper-train",
       "spaceIds": [
         5,
         15,
@@ -621,7 +617,7 @@
       "id": "utility",
       "name": "公用事業",
       "color": "#708090",
-      "icon": "zap",
+      "icon": "paper-plug",
       "spaceIds": [
         12,
         28
@@ -638,7 +634,7 @@
     {
       "text": "大埔墟墟市採購，前往{space}。如經過起點，領取 HK${goSalary}。",
       "action": "move",
-      "target": 13
+      "target": 24
     },
     {
       "text": "西貢海鮮街飲茶，前往{space}。如經過起點，領取 HK${goSalary}。",
@@ -673,7 +669,7 @@
       "action": "jail"
     },
     {
-      "text": "村屋風水牆維修：每幢唐樓 HK$15，每幢高樓大廈 HK$50。",
+      "text": "村屋風水牆維修：每間房屋 HK$15，每間酒店 HK$50。",
       "action": "repairs",
       "house": 15,
       "hotel": 50
@@ -724,12 +720,12 @@
       "amount": 25
     },
     {
-      "text": "八號風球生效，本輪租金不付予物主。",
+      "text": "八號風球生效，本輪租金撥作風災維修。",
       "action": "typhoon",
       "signal": 8
     },
     {
-      "text": "金管局加息，贖回及建築成本上升。",
+      "text": "金管局加息，直接購地、贖回及建築成本上升。",
       "action": "rateHike"
     }
   ],
@@ -799,7 +795,7 @@
       "amount": 15
     },
     {
-      "text": "渠務署渠務工程：每幢唐樓 HK$20，每幢高樓大廈 HK$60。",
+      "text": "渠務署渠務工程：每間房屋 HK$20，每間酒店 HK$60。",
       "action": "repairs",
       "house": 20,
       "hotel": 60
@@ -835,12 +831,12 @@
       "amount": 15
     },
     {
-      "text": "十號風球生效，三輪租金不付予物主。",
+      "text": "十號風球生效，三輪租金撥作風災維修。",
       "action": "typhoon",
       "signal": 10
     },
     {
-      "text": "按揭利率上調，贖回及建築成本上升。",
+      "text": "按揭利率上調，直接購地、贖回及建築成本上升。",
       "action": "rateHike"
     }
   ]

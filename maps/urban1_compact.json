@@ -1,0 +1,601 @@
+{
+  "id": "urban1_compact",
+  "name": "港九快車",
+  "boardSize": "compact",
+  "config": {
+    "GO_SALARY": 200,
+    "GO_LANDING_BONUS": 100,
+    "STARTING_MONEY": 2000,
+    "JAIL_POSITION": 6,
+    "JAIL_BAIL": 50,
+    "OWNABLE_SPACE_TYPES": [
+      "property",
+      "railroad",
+      "utility"
+    ],
+    "UTILITY_RENT_MULTIPLIERS": [
+      4,
+      10
+    ],
+    "UTILITY_FALLBACK_DICE": 7,
+    "PLAYER_COLORS": [
+      "#C0DA5A",
+      "#FFC13F",
+      "#E88147",
+      "#BE4646",
+      "#5A99DA",
+      "#80E5F3",
+      "#0D8679",
+      "#6DDB59",
+      "#9A6E5E",
+      "#C63FA2",
+      "#FB7A9E",
+      "#7B57D3"
+    ]
+  },
+  "board": [
+    {
+      "id": 0,
+      "type": "go",
+      "subtitle": "經過 HK$200\n停留 HK$300",
+      "name": "起點"
+    },
+    {
+      "id": 1,
+      "type": "property",
+      "price": 60,
+      "rent": [
+        2,
+        10,
+        30,
+        90,
+        160,
+        250
+      ],
+      "name": "土瓜灣",
+      "group": "kowloonCity"
+    },
+    {
+      "id": 2,
+      "type": "community",
+      "name": "民政事務"
+    },
+    {
+      "id": 3,
+      "type": "railroad",
+      "price": 200,
+      "rent": [
+        40,
+        100
+      ],
+      "name": "荃灣線",
+      "group": "railroad"
+    },
+    {
+      "id": 4,
+      "type": "tax",
+      "amount": 150,
+      "name": "利得稅"
+    },
+    {
+      "id": 5,
+      "type": "property",
+      "price": 60,
+      "rent": [
+        4,
+        20,
+        60,
+        180,
+        320,
+        450
+      ],
+      "name": "紅磡",
+      "group": "kowloonCity"
+    },
+    {
+      "id": 6,
+      "type": "jail",
+      "name": "探監",
+      "cellLabel": "入獄"
+    },
+    {
+      "id": 7,
+      "type": "property",
+      "price": 100,
+      "rent": [
+        6,
+        30,
+        90,
+        270,
+        400,
+        550
+      ],
+      "name": "長沙灣",
+      "group": "shamShuiPo"
+    },
+    {
+      "id": 8,
+      "type": "property",
+      "price": 120,
+      "rent": [
+        8,
+        40,
+        100,
+        300,
+        450,
+        600
+      ],
+      "name": "荔枝角",
+      "group": "shamShuiPo"
+    },
+    {
+      "id": 9,
+      "type": "property",
+      "price": 140,
+      "rent": [
+        10,
+        50,
+        150,
+        450,
+        625,
+        750
+      ],
+      "name": "油麻地",
+      "group": "yauTsimMong"
+    },
+    {
+      "id": 10,
+      "type": "chance",
+      "name": "風水"
+    },
+    {
+      "id": 11,
+      "type": "property",
+      "price": 160,
+      "rent": [
+        12,
+        60,
+        160,
+        480,
+        640,
+        800
+      ],
+      "name": "旺角",
+      "group": "yauTsimMong"
+    },
+    {
+      "id": 12,
+      "type": "parking",
+      "name": "免費泊車"
+    },
+    {
+      "id": 13,
+      "type": "property",
+      "price": 180,
+      "rent": [
+        14,
+        70,
+        210,
+        550,
+        700,
+        900
+      ],
+      "name": "筲箕灣",
+      "group": "eastern"
+    },
+    {
+      "id": 14,
+      "type": "community",
+      "name": "民政事務"
+    },
+    {
+      "id": 15,
+      "type": "railroad",
+      "price": 200,
+      "rent": [
+        40,
+        100
+      ],
+      "name": "港島線",
+      "group": "railroad"
+    },
+    {
+      "id": 16,
+      "type": "utility",
+      "price": 150,
+      "rent": [
+        5
+      ],
+      "name": "中電",
+      "group": "utility"
+    },
+    {
+      "id": 17,
+      "type": "property",
+      "price": 220,
+      "rent": [
+        16,
+        80,
+        240,
+        600,
+        800,
+        1000
+      ],
+      "name": "鰂魚涌",
+      "group": "eastern"
+    },
+    {
+      "id": 18,
+      "type": "gotojail",
+      "name": "即時入獄"
+    },
+    {
+      "id": 19,
+      "type": "property",
+      "price": 240,
+      "rent": [
+        18,
+        90,
+        270,
+        700,
+        900,
+        1100
+      ],
+      "name": "上環",
+      "group": "centralWestern"
+    },
+    {
+      "id": 20,
+      "type": "property",
+      "price": 260,
+      "rent": [
+        20,
+        100,
+        300,
+        750,
+        1000,
+        1200
+      ],
+      "name": "中環",
+      "group": "centralWestern"
+    },
+    {
+      "id": 21,
+      "type": "property",
+      "price": 300,
+      "rent": [
+        25,
+        120,
+        360,
+        900,
+        1100,
+        1400
+      ],
+      "name": "淺水灣",
+      "group": "southern"
+    },
+    {
+      "id": 22,
+      "type": "chance",
+      "name": "風水"
+    },
+    {
+      "id": 23,
+      "type": "property",
+      "price": 400,
+      "rent": [
+        30,
+        150,
+        400,
+        1000,
+        1250,
+        1600
+      ],
+      "name": "太平山",
+      "group": "southern"
+    }
+  ],
+  "groups": {
+    "kowloonCity": {
+      "id": "kowloonCity",
+      "name": "九龍城",
+      "color": "#e01828",
+      "icon": "/icons/district_kc.webp",
+      "spaceIds": [
+        1,
+        5
+      ],
+      "houseCost": 50
+    },
+    "shamShuiPo": {
+      "id": "shamShuiPo",
+      "name": "深水埗",
+      "color": "#006028",
+      "icon": "/icons/district_ssp.webp",
+      "spaceIds": [
+        7,
+        8
+      ],
+      "houseCost": 100
+    },
+    "yauTsimMong": {
+      "id": "yauTsimMong",
+      "name": "油尖旺",
+      "color": "#e04000",
+      "icon": "/icons/district_ytm.webp",
+      "spaceIds": [
+        9,
+        11
+      ],
+      "houseCost": 100
+    },
+    "eastern": {
+      "id": "eastern",
+      "name": "東區",
+      "color": "#e82018",
+      "icon": "/icons/district_east.webp",
+      "spaceIds": [
+        13,
+        17
+      ],
+      "houseCost": 150
+    },
+    "centralWestern": {
+      "id": "centralWestern",
+      "name": "中西區",
+      "color": "#38a800",
+      "icon": "/icons/district_central.webp",
+      "spaceIds": [
+        19,
+        20
+      ],
+      "houseCost": 200
+    },
+    "southern": {
+      "id": "southern",
+      "name": "南區",
+      "color": "#1878c8",
+      "icon": "/icons/district_south.webp",
+      "spaceIds": [
+        21,
+        23
+      ],
+      "houseCost": 200
+    },
+    "railroad": {
+      "id": "railroad",
+      "name": "鐵路",
+      "color": "#2F4F4F",
+      "icon": "paper-train",
+      "spaceIds": [
+        3,
+        15
+      ]
+    },
+    "utility": {
+      "id": "utility",
+      "name": "公用事業",
+      "color": "#708090",
+      "icon": "paper-plug",
+      "spaceIds": [
+        16
+      ]
+    }
+  },
+  "chance": [
+    {
+      "text": "中環返工，返回{space}領取 HK${goLandingTotal}。",
+      "action": "move",
+      "target": 0,
+      "collectGo": true
+    },
+    {
+      "text": "旺角女人街掃貨，前往{space}。如經過起點，領取 HK${goSalary}。",
+      "action": "move",
+      "target": 11
+    },
+    {
+      "text": "太古商場購物，前往{space}。如經過起點，領取 HK${goSalary}。",
+      "action": "move",
+      "target": 17
+    },
+    {
+      "text": "港鐵故障轉乘的士，前進至最近的港鐵線。租金加倍。",
+      "action": "nearestRailroad",
+      "payDouble": true
+    },
+    {
+      "text": "乘港鐵過海，前進至最近的港鐵線。",
+      "action": "nearestRailroad"
+    },
+    {
+      "text": "滙豐股息入帳 HK$50。",
+      "action": "money",
+      "amount": 50
+    },
+    {
+      "text": "廉政公署撤銷控罪，獲得保釋收據。",
+      "action": "jailCard"
+    },
+    {
+      "text": "紅的兜錯路，後退三格。",
+      "action": "back",
+      "spaces": 3
+    },
+    {
+      "text": "捲入騙案被捕，即時入獄。",
+      "action": "jail"
+    },
+    {
+      "text": "舊樓外牆圍板工程：每間房屋 HK$20，每間酒店 HK$100。",
+      "action": "repairs",
+      "house": 20,
+      "hotel": 100
+    },
+    {
+      "text": "咪錶違例泊車罰款 HK$15。",
+      "action": "money",
+      "amount": -15
+    },
+    {
+      "text": "中環茶餐廳飲茶，前往{space}。如經過起點，領取 HK${goSalary}。",
+      "action": "move",
+      "target": 20
+    },
+    {
+      "text": "當選業主立案法團主席，向每位玩家支付 HK$50。",
+      "action": "payEach",
+      "amount": 50
+    },
+    {
+      "text": "樓按現金回贈到期，收取 HK$150。",
+      "action": "money",
+      "amount": 150
+    },
+    {
+      "text": "隧道費電子繳費多扣 HK$15。",
+      "action": "money",
+      "amount": -15
+    },
+    {
+      "text": "公司年終花紅 HK$100。",
+      "action": "money",
+      "amount": 100
+    },
+    {
+      "text": "政府消費券入帳，收取 HK$50。",
+      "action": "money",
+      "amount": 50
+    },
+    {
+      "text": "豪宅二手成交佣金，收取 HK$100。",
+      "action": "money",
+      "amount": 100
+    },
+    {
+      "text": "馬會足球博彩中獎，收取 HK$50。",
+      "action": "money",
+      "amount": 50
+    },
+    {
+      "text": "八號風球生效，本輪租金撥作風災維修。",
+      "action": "typhoon",
+      "signal": 8
+    },
+    {
+      "text": "金管局加息，直接購地、贖回及建築成本上升。",
+      "action": "rateHike"
+    }
+  ],
+  "community": [
+    {
+      "text": "報稅多退少補，前進至{space}，領取 HK${goLandingTotal}。",
+      "action": "move",
+      "target": 0,
+      "collectGo": true
+    },
+    {
+      "text": "銀行轉帳故障多存入 HK$200。",
+      "action": "money",
+      "amount": 200
+    },
+    {
+      "text": "養和醫院專科門診，繳付 HK$50。",
+      "action": "money",
+      "amount": -50
+    },
+    {
+      "text": "港股短線獲利 HK$50。",
+      "action": "money",
+      "amount": 50
+    },
+    {
+      "text": "法庭保釋，獲得保釋收據。",
+      "action": "jailCard"
+    },
+    {
+      "text": "支票跳票，涉嫌詐騙被捕，即時入獄。",
+      "action": "jail"
+    },
+    {
+      "text": "旅發局假期基金到期，收取 HK$100。",
+      "action": "money",
+      "amount": 100
+    },
+    {
+      "text": "薪俸稅退稅 HK$20。",
+      "action": "money",
+      "amount": 20
+    },
+    {
+      "text": "茶樓飲茶逐枱收利是，向每位玩家收取 HK$10。",
+      "action": "collectEach",
+      "amount": 10
+    },
+    {
+      "text": "強積金計劃到期提取 HK$100。",
+      "action": "money",
+      "amount": 100
+    },
+    {
+      "text": "私家醫院住院，繳付 HK$100。",
+      "action": "money",
+      "amount": -100
+    },
+    {
+      "text": "國際學校學費 HK$50。",
+      "action": "money",
+      "amount": -50
+    },
+    {
+      "text": "政府外判顧問合約酬金 HK$25。",
+      "action": "money",
+      "amount": 25
+    },
+    {
+      "text": "路政署道路挖掘工程：每間房屋 HK$30，每間酒店 HK$115。",
+      "action": "repairs",
+      "house": 30,
+      "hotel": 115
+    },
+    {
+      "text": "尖沙咀街檔兼職外快 HK$10。",
+      "action": "money",
+      "amount": 10
+    },
+    {
+      "text": "唐樓祖屋業權繼承 HK$100。",
+      "action": "money",
+      "amount": 100
+    },
+    {
+      "text": "領取在職家庭津貼，收取 HK$100。",
+      "action": "money",
+      "amount": 100
+    },
+    {
+      "text": "購買居屋首期，繳付 HK$150。",
+      "action": "money",
+      "amount": -150
+    },
+    {
+      "text": "領取醫療券 HK$25。",
+      "action": "money",
+      "amount": 25
+    },
+    {
+      "text": "公屋輪候十年終上車，向每位玩家支付 HK$30。",
+      "action": "payEach",
+      "amount": 30
+    },
+    {
+      "text": "十號風球生效，三輪租金撥作風災維修。",
+      "action": "typhoon",
+      "signal": 10
+    },
+    {
+      "text": "按揭利率上調，直接購地、贖回及建築成本上升。",
+      "action": "rateHike"
+    }
+  ]
+}
