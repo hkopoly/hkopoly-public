@@ -6,7 +6,7 @@ What goes where on [hkopoly.itch.io/hkopoly](https://hkopoly.itch.io/hkopoly). P
 
 | Field | Value |
 |-------|-------|
-| Short description | 約班朋友玩大富翁，玩玩吓個個都變晒你租客。唔使下載、唔使註冊，一個人都玩得。 |
+| Short description | 免費香港版大富翁，玩玩吓朋友都變晒你租客。唔使下載、唔使註冊，一個人都玩得。 |
 | Uploads | `hkopoly-itch.zip` (built locally, not in git), played in the browser |
 | Description | Paste `desc.html` in the editor's HTML view |
 | Cover image | `assets/cover.png` (630 x 500) |
